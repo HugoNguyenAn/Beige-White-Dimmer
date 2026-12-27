@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beige White Dimmer v1.1.0</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Beige White Dimmer <span class="ver">v1.1.0</span></h1>
+      <p class="subtitle" id="hostLabel">GPU SVG Filter · config.ini</p>
+    </div>
+    <label class="switch" title="Bật/Tắt nhanh (Alt+Shift+W)">
+      <input type="checkbox" id="enabledToggle" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="card preview-row" title="Live preview qua hàm feComponentTransfer type='table'">
+    <div class="swatch-box">
+      <span class="swatch-label">100%</span>
+      <span class="swatch" id="swatch100"></span>
+    </div>
+    <div class="swatch-box">
+      <span class="swatch-label">90%</span>
+      <span class="swatch" id="swatch90"></span>
+    </div>
+    <div class="swatch-box">
+      <span class="swatch-label">80%</span>
+      <span class="swatch" id="swatch80"></span>
+    </div>
+    <div class="swatch-box">
+      <span class="swatch-label">30%</span>
+      <span class="swatch" id="swatch30"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="badge-line">
+      <span class="pill" id="modeBadge">Đang kiểm tra…</span>
+      <span class="pill subtle" id="sourceBadge">config.ini</span>
+    </div>
+
+    <div class="field">
+      <label>Màu tint (Live Preview)</label>
+      <div class="color-row">
+        <input type="color" id="tintColor" value="#f5e6c8" />
+        <input type="text" id="tintHex" maxlength="7" value="#f5e6c8" />
+      </div>
+      <div class="presets">
+        <button class="preset" data-color="#f5e6c8" title="Warm Beige" style="background:#f5e6c8"></button>
+        <button class="preset" data-color="#efe2c6" title="Cream" style="background:#efe2c6"></button>
+        <button class="preset" data-color="#e8dcc0" title="Sand" style="background:#e8dcc0"></button>
+        <button class="preset" data-color="#d9ceb2" title="Deep Dim Beige" style="background:#d9ceb2"></button>
+        <button class="preset" data-color="#dfdacd" title="Warm Paper" style="background:#dfdacd"></button>
+        <button class="preset" data-color="#cce8cf" title="Eye Guard Green" style="background:#cce8cf"></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="dimIntensity">Độ dim (Dim Intensity)</label>
+        <span class="val" id="dimIntensityVal">80%</span>
+      </div>
+      <input type="range" id="dimIntensity" min="0" max="100" step="1" />
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="brightnessCap">Trần sáng trắng (Brightness Cap)</label>
+        <span class="val" id="brightnessCapVal">0.94</span>
+      </div>
+      <input type="range" id="brightnessCap" min="0.50" max="1.00" step="0.01" />
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="transparency">Độ trong suốt (Transparency)</label>
+        <span class="val" id="transparencyVal">0%</span>
+      </div>
+      <input type="range" id="transparency" min="0" max="100" step="1" />
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="whiteThreshold">Ngưỡng identity (≤ % giữ nguyên)</label>
+        <span class="val" id="whiteThresholdVal">80%</span>
+      </div>
+      <input type="range" id="whiteThreshold" min="50" max="98" step="1" />
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="curveGamma">Độ dốc nén (Gamma)</label>
+        <span class="val" id="curveGammaVal">1.0</span>
+      </div>
+      <input type="range" id="curveGamma" min="0.4" max="2.5" step="0.1" />
+    </div>
+
+    <div class="field">
+      <label for="renderMode">Chế độ áp GPU Filter</label>
+      <select id="renderMode">
+        <option value="backdrop">Overlay backdrop-filter: url(#…)</option>
+        <option value="root_filter">Fallback html { filter: url(#…) }</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="card actions-card">
+    <div class="btn-pair">
+      <button id="toggleSiteBtn" class="btn secondary">Bỏ qua domain này</button>
+      <button id="forceRootBtn" class="btn">Fallback domain</button>
+    </div>
+    <div class="btn-pair">
+      <button id="reloadIniBtn" class="btn">Reload từ INI</button>
+      <button id="exportIniBtn" class="btn">Xuất chuỗi INI</button>
+    </div>
+    <textarea id="iniOutput" rows="5" readonly hidden placeholder="Chuỗi config.ini sẽ hiện ở đây..."></textarea>
+    <p class="status" id="statusMsg">Nguồn chuẩn: config.ini · Phím tắt: Alt+Shift+W</p>
+  </section>
+
+  <script src="ini_parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

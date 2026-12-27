@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Beige White Dimmer - Test Page</title>
+  <style>
+    body {
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      margin: 28px;
+      background: #ffffff;
+      color: #1f2328;
+    }
+    h1 { margin-top: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .card {
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #d0d7de;
+    }
+    .meta { font-size: 12px; opacity: 0.8; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Test độ phủ màu be (Beige White Dimmer)</h1>
+  <p>Kiểm tra: vùng &gt; 80% độ trắng được phủ màu be tăng dần theo độ trắng; vùng ≤ 80%, màu đậm và chữ giữ nguyên sắc nét.</p>
+  <div class="grid">
+    <div class="card" style="background: rgb(255, 255, 255);"><strong>100% trắng (#FFFFFF)</strong><div class="meta">Phải đậm màu be nhất</div></div>
+    <div class="card" style="background: rgb(242, 242, 242);"><strong>95% trắng (#F2F2F2)</strong><div class="meta">Phủ be rất rõ (≈75%)</div></div>
+    <div class="card" style="background: rgb(230, 230, 230);"><strong>90% trắng (#E6E6E6)</strong><div class="meta">Phủ be vừa (≈50%)</div></div>
+    <div class="card" style="background: rgb(217, 217, 217);"><strong>85% trắng (#D9D9D9)</strong><div class="meta">Phủ be nhẹ (≈25%)</div></div>
+    <div class="card" style="background: rgb(204, 204, 204);"><strong>80% trắng (#CCCCCC)</strong><div class="meta">Ngưỡng biên → KHÔNG phủ</div></div>
+    <div class="card" style="background: rgb(179, 179, 179);"><strong>70% trắng (#B3B3B3)</strong><div class="meta">KHÔNG phủ</div></div>
+    <div class="card" style="background: rgb(220, 235, 255);"><strong>Xanh nhạt (min=86%)</strong><div class="meta">Phủ be nhẹ</div></div>
+    <div class="card" style="background: rgb(255, 0, 0); color: #fff;"><strong>Đỏ tươi (#FF0000)</strong><div class="meta">min=0% → KHÔNG phủ</div></div>
+    <div class="card" style="background: rgb(255, 255, 0);"><strong>Vàng tươi (#FFFF00)</strong><div class="meta">min=0% → KHÔNG phủ</div></div>
+    <div class="card" style="background: rgb(24, 28, 36); color: #e6edf3;"><strong>Dark Mode (#181C24)</strong><div class="meta">KHÔNG phủ, giữ nguyên</div></div>
+  </div>
+</body>
+</html>
