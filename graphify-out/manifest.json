@@ -1,0 +1,50 @@
+{
+  "background.js": {
+    "mtime": 1798397700.1467502,
+    "seen": 1798398102.075199,
+    "ast_hash": "22809813ffd468e49985fafdc6c8ee84",
+    "semantic_hash": ""
+  },
+  "content.js": {
+    "mtime": 1798397700.16555,
+    "seen": 1798398102.075199,
+    "ast_hash": "a9a6af9ba3f64ef17f247e4d54c1d53f",
+    "semantic_hash": ""
+  },
+  "ini_parser.js": {
+    "mtime": 1798397700.1301208,
+    "seen": 1798398102.075199,
+    "ast_hash": "2ad1bd906c14092de2caab606a8cc09d",
+    "semantic_hash": ""
+  },
+  "manifest.json": {
+    "mtime": 1798397700.1143708,
+    "seen": 1798398102.075199,
+    "ast_hash": "4eff11a53e16c23923aa7aa0289d56d0",
+    "semantic_hash": ""
+  },
+  "popup.css": {
+    "mtime": 1798397700.1997576,
+    "seen": 1798398102.075199,
+    "ast_hash": "be7606d2f4d937f960646ae2be5900ce",
+    "semantic_hash": ""
+  },
+  "popup.js": {
+    "mtime": 1798397700.225443,
+    "seen": 1798398102.075199,
+    "ast_hash": "97c204e0e87b7eb6e087fab26796ce8c",
+    "semantic_hash": ""
+  },
+  "popup.html": {
+    "mtime": 1798397700.184698,
+    "seen": 1798398102.075199,
+    "ast_hash": "075ee7f50cfd6b57640d75ecc9f57223",
+    "semantic_hash": ""
+  },
+  "test_page.html": {
+    "mtime": 1798397560.603082,
+    "seen": 1798398102.075199,
+    "ast_hash": "58a01decd0237d6e1cf79d3194055119",
+    "semantic_hash": ""
+  }
+}
