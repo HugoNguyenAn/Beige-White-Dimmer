@@ -3,22 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beige White Dimmer v1.1.0</title>
+  <title>Beige White Dimmer v1.2.0</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <header class="header">
     <div>
-      <h1>Beige White Dimmer <span class="ver">v1.1.0</span></h1>
+      <h1>Beige White Dimmer <span class="ver">v1.2.0</span></h1>
       <p class="subtitle" id="hostLabel">GPU SVG Filter · config.ini</p>
     </div>
-    <label class="switch" title="Bật/Tắt nhanh (Alt+Shift+W)">
-      <input type="checkbox" id="enabledToggle" />
-      <span class="slider"></span>
-    </label>
+    <div class="header-actions">
+      <button type="button" class="help-btn" id="helpToggleBtn" aria-expanded="false" aria-controls="helpPanel" title="Bảng hướng dẫn dễ hiểu (?)">?</button>
+      <label class="switch" title="Bật/Tắt nhanh (Alt+Shift+W)">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
   </header>
 
-  <section class="card preview-row" title="Live preview qua hàm feComponentTransfer type='table'">
+  <section class="card help-panel" id="helpPanel" hidden>
+    <div class="help-title">Hướng dẫn nhanh (bấm ? để đóng)</div>
+    <ul class="help-list">
+      <li><strong>Chế độ nhanh:</strong> <em>Dịu chuẩn</em> để làm việc hàng ngày; <em>Đọc sâu</em> giảm chói mạnh ban đêm; <em>Kindle</em> giống giấy đọc sách E-Ink.</li>
+      <li><strong>Bảo vệ màu da:</strong> Chỉ làm dịu vùng trắng thật sự, giữ nguyên mặt người &amp; ảnh màu tươi không bị tái xám.</li>
+      <li><strong>Tương phản viền:</strong> Bù lại viền mảnh 1px của ô nhập liệu &amp; thẻ card mà không làm gắt chữ.</li>
+      <li><strong>Chống gập sáng:</strong> Khi giảm Trần sáng thấp, Ngưỡng thực tế tự nới mềm để thẻ trắng vẫn sáng hơn nền xám.</li>
+    </ul>
+  </section>
+
+  <section class="card preview-row" title="Live preview qua đồ thị SVG v1.2.0">
     <div class="swatch-box">
       <span class="swatch-label">100%</span>
       <span class="swatch" id="swatch100"></span>
@@ -35,6 +48,10 @@
       <span class="swatch-label">30%</span>
       <span class="swatch" id="swatch30"></span>
     </div>
+    <div class="swatch-box">
+      <span class="swatch-label">Da</span>
+      <span class="swatch" id="swatchSkin"></span>
+    </div>
   </section>
 
   <section class="card">
@@ -44,78 +61,167 @@
     </div>
 
     <div class="field">
-      <label>Màu tint (Live Preview)</label>
+      <div class="field-head">
+        <span class="label-wrap">
+          <label>Chế độ sở thích nhanh</label>
+          <button type="button" class="info-btn" data-info="hintModes" aria-expanded="false" aria-controls="hintModes" aria-label="Giải thích chế độ nhanh">i</button>
+        </span>
+      </div>
+      <div class="mode-chips">
+        <button type="button" class="chip" data-mode="default">Dịu chuẩn</button>
+        <button type="button" class="chip" data-mode="deep">Đọc sâu</button>
+        <button type="button" class="chip" data-mode="kindle">Kindle Giấy</button>
+      </div>
+      <p class="hint-text" id="hintModes" hidden>Áp nhanh bộ thông số cân bằng sẵn cho từng hoàn cảnh, sau đó bạn vẫn tinh chỉnh tự do bên dưới.</p>
+    </div>
+
+    <div class="toggle-list">
+      <div class="toggle-item">
+        <div class="toggle-meta">
+          <span class="label-wrap">
+            <label for="preserveSkinToggle">Bảo vệ màu da &amp; màu tươi</label>
+            <button type="button" class="info-btn" data-info="hintSkin" aria-expanded="false" aria-controls="hintSkin" aria-label="Giải thích bảo vệ màu da">i</button>
+          </span>
+        </div>
+        <label class="switch small">
+          <input type="checkbox" id="preserveSkinToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="hint-text" id="hintSkin" hidden>Bật: đo độ trắng thuần min(R,G,B) nên da người và màu bão hòa giữ nguyên tự nhiên. Tắt: nhuộm be đều từng kênh.</p>
+
+      <div class="toggle-item">
+        <div class="toggle-meta">
+          <span class="label-wrap">
+            <label for="kindleModeToggle">Chế độ Kindle (Giấy E-Ink)</label>
+            <button type="button" class="info-btn" data-info="hintKindle" aria-expanded="false" aria-controls="hintKindle" aria-label="Giải thích chế độ Kindle">i</button>
+          </span>
+        </div>
+        <label class="switch small">
+          <input type="checkbox" id="kindleModeToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="hint-text" id="hintKindle" hidden>Hạ độ rực màu gắt trên trang web để tạo cảm giác êm mắt như đọc sách trên màn hình Kindle E-Ink.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="label-wrap">
+          <label>Màu tint (Nền be)</label>
+          <button type="button" class="info-btn" data-info="hintTint" aria-expanded="false" aria-controls="hintTint" aria-label="Giải thích màu tint">i</button>
+        </span>
+      </div>
       <div class="color-row">
         <input type="color" id="tintColor" value="#f5e6c8" />
         <input type="text" id="tintHex" maxlength="7" value="#f5e6c8" />
       </div>
       <div class="presets">
-        <button class="preset" data-color="#f5e6c8" title="Warm Beige" style="background:#f5e6c8"></button>
-        <button class="preset" data-color="#efe2c6" title="Cream" style="background:#efe2c6"></button>
-        <button class="preset" data-color="#e8dcc0" title="Sand" style="background:#e8dcc0"></button>
-        <button class="preset" data-color="#d9ceb2" title="Deep Dim Beige" style="background:#d9ceb2"></button>
-        <button class="preset" data-color="#dfdacd" title="Warm Paper" style="background:#dfdacd"></button>
-        <button class="preset" data-color="#cce8cf" title="Eye Guard Green" style="background:#cce8cf"></button>
+        <button type="button" class="preset" data-color="#f5e6c8" title="Warm Beige" style="background:#f5e6c8"></button>
+        <button type="button" class="preset" data-color="#efe2c6" title="Cream" style="background:#efe2c6"></button>
+        <button type="button" class="preset" data-color="#e8dcc0" title="Sand" style="background:#e8dcc0"></button>
+        <button type="button" class="preset" data-color="#d9ceb2" title="Deep Dim Beige" style="background:#d9ceb2"></button>
+        <button type="button" class="preset" data-color="#dfdacd" title="Warm Paper" style="background:#dfdacd"></button>
+        <button type="button" class="preset" data-color="#cce8cf" title="Eye Guard Green" style="background:#cce8cf"></button>
       </div>
+      <p class="hint-text" id="hintTint" hidden>Màu đích mà vùng nền trắng sẽ ngả sang. Nên chọn be ấm (#f5e6c8) hoặc giấy nhạt (#dfdacd) để đọc lâu không mỏi.</p>
     </div>
 
     <div class="field">
       <div class="field-head">
-        <label for="dimIntensity">Độ dim (Dim Intensity)</label>
+        <span class="label-wrap">
+          <label for="dimIntensity">Độ dim (Mức độ phủ)</label>
+          <button type="button" class="info-btn" data-info="hintDim" aria-expanded="false" aria-controls="hintDim" aria-label="Giải thích độ dim">i</button>
+        </span>
         <span class="val" id="dimIntensityVal">80%</span>
       </div>
       <input type="range" id="dimIntensity" min="0" max="100" step="1" />
+      <p class="hint-text" id="hintDim" hidden>Tỷ lệ pha màu be vào nền trắng. 0% = không phủ, 80–90% = ngả be rõ nhưng vẫn phân biệt tốt sắc trắng.</p>
     </div>
 
     <div class="field">
       <div class="field-head">
-        <label for="brightnessCap">Trần sáng trắng (Brightness Cap)</label>
+        <span class="label-wrap">
+          <label for="brightnessCap">Trần sáng trắng</label>
+          <button type="button" class="info-btn" data-info="hintCap" aria-expanded="false" aria-controls="hintCap" aria-label="Giải thích trần sáng trắng">i</button>
+        </span>
         <span class="val" id="brightnessCapVal">0.94</span>
       </div>
       <input type="range" id="brightnessCap" min="0.50" max="1.00" step="0.01" />
+      <p class="hint-text" id="hintCap" hidden>Giới hạn độ chói tối đa của màu trắng tinh. Hạ thấp (0.72–0.85) để dịu sâu ban đêm; đường cong tự chống gập card.</p>
     </div>
 
     <div class="field">
       <div class="field-head">
-        <label for="transparency">Độ trong suốt (Transparency)</label>
-        <span class="val" id="transparencyVal">0%</span>
+        <span class="label-wrap">
+          <label for="edgeContrast">Tương phản viền 1px</label>
+          <button type="button" class="info-btn" data-info="hintEdge" aria-expanded="false" aria-controls="hintEdge" aria-label="Giải thích tương phản viền">i</button>
+        </span>
+        <span class="val" id="edgeContrastVal">25%</span>
       </div>
-      <input type="range" id="transparency" min="0" max="100" step="1" />
+      <input type="range" id="edgeContrast" min="0" max="100" step="1" />
+      <p class="hint-text" id="hintEdge" hidden>Đẩy rõ riêng đường viền mảnh của ô nhập, dropdown và khung card mà không làm gắt chữ hay đổi màu mảng nền.</p>
     </div>
 
     <div class="field">
       <div class="field-head">
-        <label for="whiteThreshold">Ngưỡng identity (≤ % giữ nguyên)</label>
+        <span class="label-wrap">
+          <label for="whiteThreshold">Ngưỡng bắt đầu phủ</label>
+          <button type="button" class="info-btn" data-info="hintThresh" aria-expanded="false" aria-controls="hintThresh" aria-label="Giải thích ngưỡng phủ">i</button>
+        </span>
         <span class="val" id="whiteThresholdVal">80%</span>
       </div>
       <input type="range" id="whiteThreshold" min="50" max="98" step="1" />
+      <p class="hint-text" id="hintThresh" hidden>Vùng tối hơn ngưỡng này giữ nguyên 100% (chữ đen, dark mode không bị bệt). Khi giảm Trần sáng sâu, ngưỡng tự hạ mềm để tránh mất khối card.</p>
     </div>
 
     <div class="field">
       <div class="field-head">
-        <label for="curveGamma">Độ dốc nén (Gamma)</label>
-        <span class="val" id="curveGammaVal">1.0</span>
+        <span class="label-wrap">
+          <label for="transparency">Độ trong suốt</label>
+          <button type="button" class="info-btn" data-info="hintTrans" aria-expanded="false" aria-controls="hintTrans" aria-label="Giải thích độ trong suốt">i</button>
+        </span>
+        <span class="val" id="transparencyVal">0%</span>
       </div>
-      <input type="range" id="curveGamma" min="0.4" max="2.5" step="0.1" />
+      <input type="range" id="transparency" min="0" max="100" step="1" />
+      <p class="hint-text" id="hintTrans" hidden>Làm mờ bớt hiệu ứng tổng thể (100% = tạm ẩn hoàn toàn để so sánh nhanh với trang gốc).</p>
     </div>
 
     <div class="field">
-      <label for="renderMode">Chế độ áp GPU Filter</label>
+      <div class="field-head">
+        <span class="label-wrap">
+          <label for="curveGamma">Độ dốc nén (Gamma)</label>
+          <button type="button" class="info-btn" data-info="hintGamma" aria-expanded="false" aria-controls="hintGamma" aria-label="Giải thích gamma">i</button>
+        </span>
+        <span class="val" id="curveGammaVal">1.0</span>
+      </div>
+      <input type="range" id="curveGamma" min="0.4" max="2.5" step="0.1" />
+      <p class="hint-text" id="hintGamma" hidden>Nhỏ hơn 1: phủ đều từ vùng xám sáng; lớn hơn 1: tập trung nén vùng trắng gắt nhất. Hệ thống luôn khóa đơn điệu tăng để không bị đảo sáng.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="label-wrap">
+          <label for="renderMode">Chế độ áp GPU Filter</label>
+          <button type="button" class="info-btn" data-info="hintRender" aria-expanded="false" aria-controls="hintRender" aria-label="Giải thích chế độ GPU">i</button>
+        </span>
+      </div>
       <select id="renderMode">
         <option value="backdrop">Overlay backdrop-filter: url(#…)</option>
         <option value="root_filter">Fallback html { filter: url(#…) }</option>
       </select>
+      <p class="hint-text" id="hintRender" hidden>Overlay giữ nguyên vị trí phần tử trang web (khuyên dùng). Nếu trang có lỗi hiển thị, đổi sang Fallback hoặc bấm nút Fallback domain.</p>
     </div>
   </section>
 
   <section class="card actions-card">
     <div class="btn-pair">
-      <button id="toggleSiteBtn" class="btn secondary">Bỏ qua domain này</button>
-      <button id="forceRootBtn" class="btn">Fallback domain</button>
+      <button type="button" id="toggleSiteBtn" class="btn secondary">Bỏ qua domain này</button>
+      <button type="button" id="forceRootBtn" class="btn">Fallback domain</button>
     </div>
     <div class="btn-pair">
-      <button id="reloadIniBtn" class="btn">Reload từ INI</button>
-      <button id="exportIniBtn" class="btn">Xuất chuỗi INI</button>
+      <button type="button" id="reloadIniBtn" class="btn">Reload từ INI</button>
+      <button type="button" id="exportIniBtn" class="btn">Xuất chuỗi INI</button>
     </div>
     <textarea id="iniOutput" rows="5" readonly hidden placeholder="Chuỗi config.ini sẽ hiện ở đây..."></textarea>
     <p class="status" id="statusMsg">Nguồn chuẩn: config.ini · Phím tắt: Alt+Shift+W</p>

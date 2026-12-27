@@ -2,43 +2,82 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>Beige White Dimmer - Test Page</title>
+  <title>Beige White Dimmer v1.2.0 - Test Suite (3 Cases)</title>
   <style>
     body {
       font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       margin: 28px;
-      background: #ffffff;
+      background: #f5f5f5;
       color: #1f2328;
     }
-    h1 { margin-top: 0; }
+    h1 { margin-top: 0; font-size: 20px; }
+    h2 { margin: 26px 0 10px; font-size: 16px; }
+    .ui-card {
+      background: #ffffff;
+      border: 1px solid #e2e5e9;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border-radius: 10px;
+      padding: 18px;
+      max-width: 560px;
+    }
+    .ui-row { display: flex; gap: 10px; margin-top: 10px; }
+    .ui-input, .ui-select {
+      flex: 1;
+      height: 36px;
+      padding: 0 10px;
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 13px;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
     .card {
-      padding: 16px;
+      padding: 14px;
       border-radius: 10px;
       border: 1px solid #d0d7de;
     }
-    .meta { font-size: 12px; opacity: 0.8; margin-top: 6px; }
+    .meta { font-size: 12px; opacity: 0.8; margin-top: 4px; }
   </style>
 </head>
 <body>
-  <h1>Test độ phủ màu be (Beige White Dimmer)</h1>
-  <p>Kiểm tra: vùng &gt; 80% độ trắng được phủ màu be tăng dần theo độ trắng; vùng ≤ 80%, màu đậm và chữ giữ nguyên sắc nét.</p>
+  <h1>Beige White Dimmer v1.2.0 · Test 3 kịch bản thực tế</h1>
+
+  <h2>1. UI nền sáng: Card #FFFFFF trên nền #F5F5F5 + Input/Dropdown viền 1px</h2>
+  <div class="ui-card">
+    <strong>Thẻ Card trắng (#FFFFFF trên nền xám #F5F5F5)</strong>
+    <div class="meta">Đường cong đơn điệu chặt phải giữ Card sáng hơn nền xám và viền input sắc nét.</div>
+    <div class="ui-row">
+      <input class="ui-input" value="Ô nhập liệu viền 1px #D0D7DE" />
+      <select class="ui-select"><option>Dropdown viền 1px</option><option>Mục 2</option></select>
+    </div>
+  </div>
+
   <div class="grid">
-    <div class="card" style="background: rgb(255, 255, 255);"><strong>100% trắng (#FFFFFF)</strong><div class="meta">Phải đậm màu be nhất</div></div>
-    <div class="card" style="background: rgb(242, 242, 242);"><strong>95% trắng (#F2F2F2)</strong><div class="meta">Phủ be rất rõ (≈75%)</div></div>
-    <div class="card" style="background: rgb(230, 230, 230);"><strong>90% trắng (#E6E6E6)</strong><div class="meta">Phủ be vừa (≈50%)</div></div>
-    <div class="card" style="background: rgb(217, 217, 217);"><strong>85% trắng (#D9D9D9)</strong><div class="meta">Phủ be nhẹ (≈25%)</div></div>
-    <div class="card" style="background: rgb(204, 204, 204);"><strong>80% trắng (#CCCCCC)</strong><div class="meta">Ngưỡng biên → KHÔNG phủ</div></div>
-    <div class="card" style="background: rgb(179, 179, 179);"><strong>70% trắng (#B3B3B3)</strong><div class="meta">KHÔNG phủ</div></div>
-    <div class="card" style="background: rgb(220, 235, 255);"><strong>Xanh nhạt (min=86%)</strong><div class="meta">Phủ be nhẹ</div></div>
-    <div class="card" style="background: rgb(255, 0, 0); color: #fff;"><strong>Đỏ tươi (#FF0000)</strong><div class="meta">min=0% → KHÔNG phủ</div></div>
-    <div class="card" style="background: rgb(255, 255, 0);"><strong>Vàng tươi (#FFFF00)</strong><div class="meta">min=0% → KHÔNG phủ</div></div>
-    <div class="card" style="background: rgb(24, 28, 36); color: #e6edf3;"><strong>Dark Mode (#181C24)</strong><div class="meta">KHÔNG phủ, giữ nguyên</div></div>
+    <div class="card" style="background: rgb(255, 255, 255);"><strong>100% (#FFFFFF)</strong><div class="meta">Sáng nhất</div></div>
+    <div class="card" style="background: rgb(242, 242, 242);"><strong>95% (#F2F2F2)</strong><div class="meta">Nhạt hơn 100%</div></div>
+    <div class="card" style="background: rgb(230, 230, 230);"><strong>90% (#E6E6E6)</strong><div class="meta">Nhạt hơn 95%</div></div>
+    <div class="card" style="background: rgb(217, 217, 217);"><strong>85% (#D9D9D9)</strong><div class="meta">Nhạt hơn 90%</div></div>
+    <div class="card" style="background: rgb(204, 204, 204);"><strong>80% (#CCCCCC)</strong><div class="meta">Ngưỡng mốc</div></div>
+  </div>
+
+  <h2>2. Tông da người &amp; Màu tươi bão hòa (lọc min(R,G,B) giữ nguyên sắc độ)</h2>
+  <div class="grid">
+    <div class="card" style="background: rgb(238, 195, 165);"><strong>Da sáng (238,195,165)</strong><div class="meta">min=65% → giữ nguyên</div></div>
+    <div class="card" style="background: rgb(215, 158, 122);"><strong>Da trung tính (215,158,122)</strong><div class="meta">min=48% → giữ nguyên</div></div>
+    <div class="card" style="background: rgb(244, 212, 188);"><strong>Highlight da (244,212,188)</strong><div class="meta">min=74% → không ám xám</div></div>
+    <div class="card" style="background: rgb(45, 125, 235); color:#fff;"><strong>Xanh dương tươi</strong><div class="meta">min=18% → không xỉn</div></div>
+    <div class="card" style="background: rgb(245, 158, 35);"><strong>Cam tươi</strong><div class="meta">min=14% → không lệch màu</div></div>
+  </div>
+
+  <h2>3. Dark Mode (giữ nguyên hoàn toàn, không viền đen viewport)</h2>
+  <div class="grid">
+    <div class="card" style="background: rgb(24, 28, 36); color: #e6edf3; border-color: #30363d;"><strong>Dark Card (#181C24)</strong><div class="meta">Chữ #E6EDF3 giữ nguyên</div></div>
+    <div class="card" style="background: rgb(18, 21, 28); color: #9ea7b3; border-color: #30363d;"><strong>Dark Canvas (#12151C)</strong><div class="meta">Không bị đổi màu</div></div>
   </div>
 </body>
 </html>

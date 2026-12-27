@@ -1,8 +1,10 @@
-// Beige White Dimmer v1.1.0 - GPU Pixel-Level SVG Filter Content Script
+// Beige White Dimmer v1.2.0 - GPU Pixel-Level SVG Filter Content Script
 // ZERO DOM-scanning, ZERO MutationObserver on page content, ZERO CSS override of site elements.
-// Uses SVG <feComponentTransfer type="table"> in sRGB color space via:
-//   1. backdrop-filter: url(#__bwd_svg_filter__) on a fixed pointer-events:none overlay (default)
-//   2. html { filter: url(#__bwd_svg_filter__) } fallback when backdrop-filter isn't supported or site is listed
+// Filter graph:
+//   - preserve_skin=true : min(R,G,B) whiteness mask -> strictly monotonic weight w(m) -> over SourceGraphic
+//   - preserve_skin=false: per-channel strictly monotonic feComponentTransfer tables
+//   - kindle_mode=true   : feColorMatrix saturate(0.22) for E-Ink paper feel
+//   - edge_contrast > 0  : subtle 3x3 unsharp feConvolveMatrix (edgeMode="duplicate", preserveAlpha="true")
 (function () {
   const STORAGE_KEY = 'bwd_config';
   const SVG_ID = '__bwd_svg_defs__';
@@ -13,6 +15,16 @@
 
   let currentConfig = null;
   let lastAppliedMode = 'off';
+
+  function svgEl(tag, attrs) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+    }
+    return el;
+  }
 
   function isHostInList(list) {
     if (!Array.isArray(list) || list.length === 0) return false;
@@ -49,14 +61,10 @@
   }
 
   function ensureSvgFilter(cfg) {
-    const tables = self.BWDConfig.buildTransferTables(cfg);
+    const data = self.BWDConfig.buildFilterData(cfg);
     let svg = document.getElementById(SVG_ID);
     if (!svg) {
-      svg = document.createElementNS(SVG_NS, 'svg');
-      svg.id = SVG_ID;
-      svg.setAttribute('aria-hidden', 'true');
-      svg.setAttribute('width', '0');
-      svg.setAttribute('height', '0');
+      svg = svgEl('svg', { id: SVG_ID, 'aria-hidden': 'true', width: '0', height: '0' });
       // Must NOT use display:none (Chromium can skip resolving filter URLs inside display:none SVGs)
       svg.style.cssText =
         'position:fixed !important;top:0 !important;left:0 !important;width:0 !important;height:0 !important;' +
@@ -66,41 +74,123 @@
 
     let filter = svg.querySelector(`#${FILTER_ID}`);
     if (!filter) {
-      const defs = document.createElementNS(SVG_NS, 'defs');
-      filter = document.createElementNS(SVG_NS, 'filter');
-      filter.id = FILTER_ID;
-      // CRITICAL: sRGB so threshold 0.80 matches CSS rgb(204,204,204) directly (default SVG is linearRGB!)
-      filter.setAttribute('color-interpolation-filters', 'sRGB');
-      filter.setAttribute('x', '0%');
-      filter.setAttribute('y', '0%');
-      filter.setAttribute('width', '100%');
-      filter.setAttribute('height', '100%');
-
-      const transfer = document.createElementNS(SVG_NS, 'feComponentTransfer');
-      const fnR = document.createElementNS(SVG_NS, 'feFuncR');
-      const fnG = document.createElementNS(SVG_NS, 'feFuncG');
-      const fnB = document.createElementNS(SVG_NS, 'feFuncB');
-      const fnA = document.createElementNS(SVG_NS, 'feFuncA');
-
-      fnR.setAttribute('type', 'table');
-      fnG.setAttribute('type', 'table');
-      fnB.setAttribute('type', 'table');
-      fnA.setAttribute('type', 'identity');
-
-      transfer.appendChild(fnR);
-      transfer.appendChild(fnG);
-      transfer.appendChild(fnB);
-      transfer.appendChild(fnA);
-      filter.appendChild(transfer);
+      const defs = svgEl('defs');
+      filter = svgEl('filter', {
+        id: FILTER_ID,
+        // CRITICAL: sRGB so thresholds match CSS rgb() values directly
+        'color-interpolation-filters': 'sRGB',
+        x: '0%',
+        y: '0%',
+        width: '100%',
+        height: '100%'
+      });
       defs.appendChild(filter);
       svg.textContent = '';
       svg.appendChild(defs);
     }
 
-    const transfer = filter.querySelector('feComponentTransfer');
-    transfer.querySelector('feFuncR').setAttribute('tableValues', tables.r);
-    transfer.querySelector('feFuncG').setAttribute('tableValues', tables.g);
-    transfer.querySelector('feFuncB').setAttribute('tableValues', tables.b);
+    filter.textContent = '';
+    const effStrength = (cfg.dim_intensity / 100) * (1 - cfg.transparency / 100);
+    let currentRef = 'SourceGraphic';
+
+    if (effStrength > 0) {
+      if (cfg.preserve_skin) {
+        // Extract R, G, B with alpha=1 so feBlend mode="darken" avoids premultiplied alpha errors
+        filter.appendChild(
+          svgEl('feColorMatrix', {
+            in: 'SourceGraphic',
+            type: 'matrix',
+            values: '1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1',
+            result: 'bwd_r'
+          })
+        );
+        filter.appendChild(
+          svgEl('feColorMatrix', {
+            in: 'SourceGraphic',
+            type: 'matrix',
+            values: '0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 0 1',
+            result: 'bwd_g'
+          })
+        );
+        filter.appendChild(
+          svgEl('feColorMatrix', {
+            in: 'SourceGraphic',
+            type: 'matrix',
+            values: '0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 0 1',
+            result: 'bwd_b'
+          })
+        );
+        filter.appendChild(
+          svgEl('feBlend', { in: 'bwd_r', in2: 'bwd_g', mode: 'darken', result: 'bwd_rg' })
+        );
+        filter.appendChild(
+          svgEl('feBlend', { in: 'bwd_rg', in2: 'bwd_b', mode: 'darken', result: 'bwd_min' })
+        );
+
+        const [tr, tg, tb] = data.targets;
+        filter.appendChild(
+          svgEl('feColorMatrix', {
+            in: 'bwd_min',
+            type: 'matrix',
+            values: `0 0 0 0 ${tr.toFixed(4)}  0 0 0 0 ${tg.toFixed(4)}  0 0 0 0 ${tb.toFixed(4)}  1 0 0 0 0`,
+            result: 'bwd_mask_raw'
+          })
+        );
+
+        const transfer = svgEl('feComponentTransfer', { in: 'bwd_mask_raw', result: 'bwd_mask' });
+        transfer.appendChild(svgEl('feFuncR', { type: 'identity' }));
+        transfer.appendChild(svgEl('feFuncG', { type: 'identity' }));
+        transfer.appendChild(svgEl('feFuncB', { type: 'identity' }));
+        transfer.appendChild(svgEl('feFuncA', { type: 'table', tableValues: data.w }));
+        filter.appendChild(transfer);
+
+        filter.appendChild(
+          svgEl('feComposite', {
+            in: 'bwd_mask',
+            in2: 'SourceGraphic',
+            operator: 'over',
+            result: 'bwd_dimmed'
+          })
+        );
+      } else {
+        const transfer = svgEl('feComponentTransfer', { in: 'SourceGraphic', result: 'bwd_dimmed' });
+        transfer.appendChild(svgEl('feFuncR', { type: 'table', tableValues: data.r }));
+        transfer.appendChild(svgEl('feFuncG', { type: 'table', tableValues: data.g }));
+        transfer.appendChild(svgEl('feFuncB', { type: 'table', tableValues: data.b }));
+        transfer.appendChild(svgEl('feFuncA', { type: 'identity' }));
+        filter.appendChild(transfer);
+      }
+      currentRef = 'bwd_dimmed';
+    }
+
+    if (cfg.kindle_mode) {
+      filter.appendChild(
+        svgEl('feColorMatrix', {
+          in: currentRef,
+          type: 'saturate',
+          values: '0.22',
+          result: 'bwd_toned'
+        })
+      );
+      currentRef = 'bwd_toned';
+    }
+
+    if (cfg.edge_contrast > 0) {
+      const k = (cfg.edge_contrast / 100) * 0.35;
+      const center = (1 + 4 * k).toFixed(4);
+      const side = (-k).toFixed(4);
+      filter.appendChild(
+        svgEl('feConvolveMatrix', {
+          in: currentRef,
+          order: '3',
+          kernelMatrix: `0 ${side} 0 ${side} ${center} ${side} 0 ${side} 0`,
+          divisor: '1',
+          bias: '0',
+          edgeMode: 'duplicate',
+          preserveAlpha: 'true'
+        })
+      );
+    }
   }
 
   function resolveRenderMode(cfg) {
@@ -163,7 +253,7 @@
     currentConfig = cfg;
 
     const effStrength = (cfg.dim_intensity / 100) * (1 - cfg.transparency / 100);
-    if (!cfg.enabled || isHostInList(cfg.excluded) || (effStrength <= 0 && cfg.brightness_cap >= 1)) {
+    if (!cfg.enabled || isHostInList(cfg.excluded) || (effStrength <= 0 && !cfg.kindle_mode && cfg.edge_contrast <= 0)) {
       removeAll();
       return;
     }
@@ -178,7 +268,6 @@
     applyModeStyle(mode);
   }
 
-  // Expose lightweight runtime status for popup inspection
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg || !msg.type) return false;
     if (msg.type === 'BWD_CONFIG_UPDATED') {
@@ -197,20 +286,22 @@
     return false;
   });
 
-  // Load initial state immediately at document_start to minimize white flash
   chrome.storage.local.get([STORAGE_KEY], (data) => {
     const initial = data && data[STORAGE_KEY] ? data[STORAGE_KEY] : self.BWDConfig.DEFAULT_CONFIG;
     applyConfig(initial);
   });
 
-  // Keep overlay attached if a SPA replaces body/head nodes (minimal check, no subtree observer)
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      if (currentConfig && lastAppliedMode !== 'off') {
-        if (!document.getElementById(SVG_ID) || (lastAppliedMode === 'backdrop' && !document.getElementById(OVERLAY_ID))) {
-          applyConfig(currentConfig);
+    document.addEventListener(
+      'DOMContentLoaded',
+      () => {
+        if (currentConfig && lastAppliedMode !== 'off') {
+          if (!document.getElementById(SVG_ID) || (lastAppliedMode === 'backdrop' && !document.getElementById(OVERLAY_ID))) {
+            applyConfig(currentConfig);
+          }
         }
-      }
-    }, { once: true });
+      },
+      { once: true }
+    );
   }
 })();
