@@ -1,0 +1,29 @@
+name: Site Compatibility
+description: Báo một website hiển thị lạ hoặc cần Fallback domain / Report a site quirk
+title: "[Site]: "
+labels: ["site-compatibility", "needs-triage"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Tên miền / Website domain
+      placeholder: example.com
+    validations:
+      required: true
+  - type: textarea
+    id: quirk
+    attributes:
+      label: Lỗi hiển thị gặp phải / Visual issue
+      placeholder: Ví dụ: bị mờ video, khung fixed lệch vị trí, chớp trắng khi cuộn...
+    validations:
+      required: true
+  - type: dropdown
+    id: fallback_test
+    attributes:
+      label: Đã thử bấm "Fallback domain" chưa? / Did Fallback domain fix it?
+      options:
+        - Có — đã hết lỗi (Yes, Fallback fixed it)
+        - Có — vẫn lỗi (Yes, still broken)
+        - Chưa thử (Not yet)
+    validations:
+      required: true

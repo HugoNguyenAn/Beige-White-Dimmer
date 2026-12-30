@@ -1,0 +1,48 @@
+name: Bug Report
+description: Báo lỗi kỹ thuật hoặc hành vi không mong muốn / Report a bug
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mô tả lỗi / What happened?
+      placeholder: Mô tả ngắn gọn điều bạn gặp phải và điều bạn mong đợi...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản Extension / Extension version
+      value: "v1.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Trình duyệt / Browser
+      options:
+        - Google Chrome
+        - Microsoft Edge
+        - Brave
+        - Cốc Cốc
+        - Other Chromium
+    validations:
+      required: true
+  - type: dropdown
+    id: render_mode
+    attributes:
+      label: Chế độ GPU Filter đang dùng / Render mode
+      options:
+        - backdrop (mặc định)
+        - root_filter (Fallback domain)
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện / Steps to reproduce
+      placeholder: |
+        1. Mở trang ...
+        2. Chọn chế độ ...
+        3. Thấy lỗi ...
+    validations:
+      required: true

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" role="img" aria-label="Beige White Dimmer Hero Banner">
+  <defs>
+    <linearGradient id="bannerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf7ee"/>
+      <stop offset="52%" stop-color="#f2e6cf"/>
+      <stop offset="100%" stop-color="#e5d5b4"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="18%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f5e6c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="88%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#d7be92" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#e5d5b4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8804a"/>
+      <stop offset="100%" stop-color="#76562c"/>
+    </linearGradient>
+    <linearGradient id="ringMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="100%" stop-color="#f2e1be"/>
+    </linearGradient>
+    <linearGradient id="core" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#b48a50"/>
+      <stop offset="100%" stop-color="#7c5b30"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#5c462a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1280" height="380" rx="28" fill="url(#bannerBg)" stroke="#d9cbb0" stroke-width="2"/>
+  <rect x="0" y="0" width="1280" height="380" rx="28" fill="url(#glow1)"/>
+  <rect x="0" y="0" width="1280" height="380" rx="28" fill="url(#glow2)"/>
+
+  <!-- Subtle architectural grid lines -->
+  <g stroke="#cbb896" stroke-opacity="0.24" stroke-width="1">
+    <line x1="60" y1="60" x2="1220" y2="60"/>
+    <line x1="60" y1="320" x2="1220" y2="320"/>
+    <line x1="910" y1="36" x2="910" y2="344"/>
+  </g>
+
+  <!-- Left Logo Emblem -->
+  <g transform="translate(78, 86)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="208" height="208" rx="48" fill="#fffdf8" stroke="#d9cbb0" stroke-width="3"/>
+    <circle cx="104" cy="104" r="70" fill="url(#ringOuter)"/>
+    <circle cx="104" cy="104" r="54" fill="url(#ringMid)"/>
+    <circle cx="104" cy="104" r="32" fill="url(#core)"/>
+    <path d="M 88 82 A 26 26 0 0 1 126 93 A 22 22 0 0 0 88 82 Z" fill="#f7e7c8" opacity="0.7"/>
+    <circle cx="80" cy="71" r="5" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <!-- Center Title & Tagline -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+    <!-- Top pill -->
+    <rect x="328" y="88" width="290" height="30" rx="15" fill="#332a20" fill-opacity="0.08" stroke="#b9a382" stroke-width="1"/>
+    <text x="346" y="108" font-size="13" font-weight="600" fill="#6b5233" letter-spacing="0.6">CHROME MV3 · MIT FREE FOREVER</text>
+
+    <!-- Main title -->
+    <text x="326" y="176" font-size="56" font-weight="800" fill="#2d241b" letter-spacing="-1">Beige White Dimmer</text>
+
+    <!-- Subtitle -->
+    <text x="328" y="218" font-size="22" font-weight="500" fill="#5e4f3e">GPU SVG pixel-level white dimmer · Skin-safe · Kindle E-Ink mode</text>
+    <text x="328" y="250" font-size="17" font-weight="400" fill="#7a6853">Làm dịu nền trắng chói bằng màu be ấm · Giữ nguyên chữ đen, Dark Mode &amp; màu da người</text>
+
+    <!-- Feature chips -->
+    <g transform="translate(328, 278)" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="112" height="28" rx="8" fill="#fffdf8" stroke="#d5c4a6"/>
+      <text x="56" y="19" text-anchor="middle" fill="#6a5132">v1.2.0 Latest</text>
+
+      <rect x="122" y="0" width="134" height="28" rx="8" fill="#fffdf8" stroke="#d5c4a6"/>
+      <text x="189" y="19" text-anchor="middle" fill="#2e6b34">100% Offline</text>
+
+      <rect x="266" y="0" width="128" height="28" rx="8" fill="#fffdf8" stroke="#d5c4a6"/>
+      <text x="330" y="19" text-anchor="middle" fill="#6a5132">0% Tracking</text>
+
+      <rect x="404" y="0" width="134" height="28" rx="8" fill="#fffdf8" stroke="#d5c4a6"/>
+      <text x="471" y="19" text-anchor="middle" fill="#6a5132">Alt + Shift + W</text>
+    </g>
+  </g>
+
+  <!-- Right Live Tone Curve Preview Card -->
+  <g transform="translate(946, 78)" filter="url(#cardShadow)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+    <rect x="0" y="0" width="272" height="224" rx="20" fill="#fffdf8" stroke="#d9cbb0" stroke-width="1.5"/>
+    <text x="20" y="34" font-size="13" font-weight="700" fill="#6b5233" letter-spacing="0.4">LIVE TONE SWATCHES</text>
+
+    <!-- 5 swatches mirroring popup v1.2.0 -->
+    <g transform="translate(20, 50)">
+      <rect x="0" y="0" width="42" height="44" rx="8" fill="#f0e3c8" stroke="#cbb999"/>
+      <text x="21" y="61" text-anchor="middle" font-size="11" font-weight="600" fill="#7a6853">100%</text>
+
+      <rect x="48" y="0" width="42" height="44" rx="8" fill="#e6dcc6" stroke="#cbb999"/>
+      <text x="69" y="61" text-anchor="middle" font-size="11" font-weight="600" fill="#7a6853">90%</text>
+
+      <rect x="96" y="0" width="42" height="44" rx="8" fill="#d8d4cb" stroke="#cbb999"/>
+      <text x="117" y="61" text-anchor="middle" font-size="11" font-weight="600" fill="#7a6853">80%</text>
+
+      <rect x="144" y="0" width="42" height="44" rx="8" fill="#4d4d4d" stroke="#3c3c3c"/>
+      <text x="165" y="61" text-anchor="middle" font-size="11" font-weight="600" fill="#7a6853">30%</text>
+
+      <rect x="192" y="0" width="42" height="44" rx="8" fill="#e8b89a" stroke="#c99b7d"/>
+      <text x="213" y="61" text-anchor="middle" font-size="11" font-weight="600" fill="#7a6853">Da</text>
+    </g>
+
+    <!-- Monotonic curve mini graphic -->
+    <line x1="20" y1="128" x2="252" y2="128" stroke="#ece2cf" stroke-width="1"/>
+    <text x="20" y="148" font-size="11" font-weight="600" fill="#7a6853">Monotonic curve · min(R,G,B) mask</text>
+    <g transform="translate(20, 158)">
+      <rect x="0" y="0" width="232" height="46" rx="8" fill="#f7f1e5" stroke="#e4d8c2"/>
+      <!-- Reference identity dashed -->
+      <line x1="12" y1="38" x2="220" y2="8" stroke="#c9b89c" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <!-- Dimmed monotonic curve -->
+      <path d="M 12 38 L 154 17 Q 186 13 220 12" fill="none" stroke="#9a7441" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="154" cy="17" r="4" fill="#9a7441"/>
+      <circle cx="220" cy="12" r="4" fill="#6b5233"/>
+    </g>
+  </g>
+</svg>

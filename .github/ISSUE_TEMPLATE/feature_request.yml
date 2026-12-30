@@ -1,0 +1,17 @@
+name: Feature Request
+description: Đề xuất tính năng, preset màu hoặc cải tiến UX / Suggest an improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ý tưởng của bạn / Your idea
+      placeholder: Mô tả tính năng hoặc preset bạn muốn có...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Nó giúp ích gì cho bạn? / Why is it useful?
+      placeholder: Ví dụ: đọc sách ban đêm trên laptop OLED dịu hơn...
