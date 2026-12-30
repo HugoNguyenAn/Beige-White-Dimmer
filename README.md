@@ -1,4 +1,4 @@
-# Beige White Dimmer
+<h1 align="center">Beige White Dimmer</h1>
 
 > **Làm dịu nền trắng chói bằng màu be ấm, giữ nguyên màu da & độ sắc nét chữ — miễn phí mãi mãi, mã nguồn mở (MIT), chạy hoàn toàn cục bộ trên trình duyệt.**
 
