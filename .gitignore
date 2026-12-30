@@ -8,3 +8,5 @@ node_modules/
 Thumbs.db
 AGENTS.md
 dist/
+graphify-out/
+.graphifyignore
